@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syeda Saqlain — AI/ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06090F;
+    --surface: #0D1117;
+    --surface2: #111827;
+    --accent: #00E5FF;
+    --accent2: #A855F7;
+    --accent3: #34D399;
+    --text: #F1F5F9;
+    --muted: #64748B;
+    --border: rgba(0,229,255,0.10);
+    --glow: rgba(0,229,255,0.20);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 60px;
+    background: rgba(6,9,15,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a { font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* OTW BANNER */
+  .otw-banner {
+    position: relative; z-index: 1;
+    background: linear-gradient(135deg, rgba(0,229,255,0.06), rgba(168,85,247,0.06));
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 20px 60px;
+    display: flex; justify-content: center; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .otw-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent3); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(52,211,153,0.5); } 50% { box-shadow: 0 0 0 10px rgba(52,211,153,0); } }
+  .otw-text { font-size: 14px; font-weight: 600; color: var(--text); }
+  .otw-sub { font-size: 12px; color: var(--muted); margin-left: 4px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 130px 24px 80px;
+    position: relative; z-index: 1;
+  }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--accent); letter-spacing: 4px; margin-bottom: 24px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 88px); font-weight: 700; line-height: 1.05; letter-spacing: -2px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero-sub { font-size: clamp(16px, 2.5vw, 22px); color: var(--muted); font-weight: 400; margin-bottom: 36px; max-width: 680px; }
+  .hero-sub span { color: var(--accent2); font-weight: 600; }
+  .terminal-line {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent3);
+    background: rgba(52,211,153,0.06); border: 1px solid rgba(52,211,153,0.2);
+    border-radius: 6px; padding: 12px 28px; margin-bottom: 48px; letter-spacing: 0.5px;
+    max-width: 560px; text-align: left;
+  }
+  .terminal-line::before { content: '❯ '; color: var(--muted); }
+  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 36px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    border: none; border-radius: 4px; cursor: pointer; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: #00bcd4; transform: translateY(-2px); box-shadow: 0 8px 32px var(--glow); }
+  .btn-outline {
+    padding: 14px 36px; background: transparent; color: var(--text);
+    font-weight: 600; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    border: 1px solid var(--border); border-radius: 4px; cursor: pointer; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* STATS */
+  .stats-strip {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; flex-wrap: wrap;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .stat-item { flex: 1; min-width: 150px; padding: 36px 24px; text-align: center; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 40px; font-weight: 700; color: var(--accent); font-family: 'JetBrains Mono', monospace; display: block; line-height: 1; margin-bottom: 8px; }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+  .section-title { font-size: clamp(30px, 4vw, 48px); font-weight: 700; letter-spacing: -1px; margin-bottom: 56px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .skill-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 26px;
+    transition: all 0.25s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,229,255,0.07); }
+  .skill-icon { font-size: 26px; margin-bottom: 14px; }
+  .skill-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 4px 10px;
+    background: rgba(0,229,255,0.07); border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 3px; color: var(--accent); letter-spacing: 0.3px;
+  }
+  .tag.purple { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.3); color: #c084fc; }
+  .tag.green { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.2); color: var(--accent3); }
+  .tag.orange { background: rgba(251,146,60,0.08); border-color: rgba(251,146,60,0.2); color: #fb923c; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; transition: all 0.25s;
+  }
+  .project-card:hover { border-color: var(--accent2); transform: translateY(-4px); box-shadow: 0 20px 48px rgba(168,85,247,0.10); }
+  .project-header { padding: 26px 26px 0; display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .project-badge {
+    font-size: 10px; padding: 4px 12px;
+    background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.3);
+    border-radius: 20px; color: #c084fc; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .project-card h3 { font-size: 18px; font-weight: 700; padding: 0 26px 10px; }
+  .project-card p { font-size: 13px; color: var(--muted); padding: 0 26px 16px; line-height: 1.75; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 26px 20px; }
+  .project-metrics { display: flex; border-top: 1px solid var(--border); }
+  .metric { flex: 1; padding: 14px; text-align: center; border-right: 1px solid var(--border); }
+  .metric:last-child { border-right: none; }
+  .metric-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; color: var(--accent3); font-weight: 600; }
+  .metric-key { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 52px; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -38px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 4px rgba(0,229,255,0.15);
+  }
+  .tl-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent3); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .tl-role { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .tl-company { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .tl-bullets { list-style: none; margin-top: 12px; }
+  .tl-bullets li { font-size: 14px; color: #94a3b8; padding: 4px 0 4px 20px; position: relative; line-height: 1.75; }
+  .tl-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+
+  /* EDUCATION & CERTS */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 26px; }
+  .edu-year { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 8px; letter-spacing: 1px; }
+  .edu-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .edu-card p { font-size: 13px; color: var(--muted); }
+
+  /* ACHIEVEMENTS */
+  .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .ach-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start;
+  }
+  .ach-icon { font-size: 24px; flex-shrink: 0; }
+  .ach-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .ach-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* LANGUAGES */
+  .lang-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .lang-pill {
+    padding: 10px 20px; border-radius: 30px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 13px; display: flex; align-items: center; gap: 10px;
+  }
+  .lang-level { font-size: 10px; color: var(--accent); font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; }
+
+  /* CONTACT */
+  .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .contact-left h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -1px; margin-bottom: 18px; }
+  .contact-left p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 32px; }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px;
+    text-decoration: none; color: var(--text); font-size: 14px;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link-icon { font-size: 20px; width: 28px; text-align: center; }
+
+  footer {
+    position: relative; z-index: 1; text-align: center; padding: 36px 24px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .otw-banner { padding: 20px; }
+    .stat-item { min-width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">// syeda_saqlain.aiml</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- OPEN TO WORK -->
+<div class="otw-banner" style="margin-top:64px;">
+  <div class="otw-dot"></div>
+  <div class="otw-text">🚀 Actively Seeking AI/ML Engineer Roles</div>
+  <div class="otw-sub">· Available Immediately · Bangalore, India · Open to Hybrid / Remote</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Applied AI &amp; Machine Learning Engineer</div>
+  <h1>Syeda Saqlain</h1>
+  <p class="hero-sub">Designing &amp; deploying end-to-end <span>ML</span>, <span>NLP</span> &amp; <span>Generative AI</span> systems on real-world datasets — from model research to production.</p>
+  <div class="terminal-line">python deploy.py --model RAG_pipeline --accuracy 95% --env AWS_SageMaker</div>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Hire Me</a>
+    <a href="#projects" class="btn-outline">View Projects</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <span class="stat-num">1+</span>
+    <span class="stat-label">Year Experience</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">5+</span>
+    <span class="stat-label">ML Models Deployed</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">95%+</span>
+    <span class="stat-label">Model Accuracy</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">8</span>
+    <span class="stat-label">Languages Spoken</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">5+</span>
+    <span class="stat-label">Certifications</span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow">// technical_stack</div>
+  <h2 class="section-title">What I Build With</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <h3>ML & Deep Learning</h3>
+      <div class="skill-tags">
+        <span class="tag">TensorFlow</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">Keras</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">XGBoost</span>
+        <span class="tag">Random Forest</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💬</div>
+      <h3>NLP & Generative AI</h3>
+      <div class="skill-tags">
+        <span class="tag purple">LLMs</span>
+        <span class="tag purple">RAG</span>
+        <span class="tag purple">Prompt Engineering</span>
+        <span class="tag purple">Fine-Tuning</span>
+        <span class="tag purple">NER</span>
+        <span class="tag purple">Sentiment Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">👁️</div>
+      <h3>Computer Vision</h3>
+      <div class="skill-tags">
+        <span class="tag">OpenCV</span>
+        <span class="tag">CNNs</span>
+        <span class="tag">Object Detection</span>
+        <span class="tag">Image Classification</span>
+        <span class="tag">Edge Deployment</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <h3>Cloud & MLOps</h3>
+      <div class="skill-tags">
+        <span class="tag green">AWS S3</span>
+        <span class="tag green">EC2</span>
+        <span class="tag green">Lambda</span>
+        <span class="tag green">SageMaker</span>
+        <span class="tag green">Glue</span>
+        <span class="tag green">Docker</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <h3>Data & Statistics</h3>
+      <div class="skill-tags">
+        <span class="tag orange">Pandas</span>
+        <span class="tag orange">NumPy</span>
+        <span class="tag orange">PCA / SVD</span>
+        <span class="tag orange">Hypothesis Testing</span>
+        <span class="tag orange">ARIMA</span>
+        <span class="tag orange">PySpark</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <h3>Languages & Tools</h3>
+      <div class="skill-tags">
+        <span class="tag purple">Python</span>
+        <span class="tag purple">SQL</span>
+        <span class="tag purple">R</span>
+        <span class="tag purple">Java</span>
+        <span class="tag purple">GitHub</span>
+        <span class="tag purple">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <h3>Visualization & BI</h3>
+      <div class="skill-tags">
+        <span class="tag">Tableau</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Seaborn</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <h3>Databases</h3>
+      <div class="skill-tags">
+        <span class="tag green">MySQL</span>
+        <span class="tag green">MongoDB</span>
+        <span class="tag green">Firebase</span>
+        <span class="tag green">NoSQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow">// featured_projects</div>
+  <h2 class="section-title">Projects That Delivered</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-badge">Computer Vision · Edge AI</div>
+      </div>
+      <h3>AI-Powered Smart Parking Finder</h3>
+      <p>Real-time parking slot detection using CNNs and OpenCV on live camera feeds. Trained on 10,000+ images across varied lighting conditions. Deployed on Raspberry Pi with Google Maps API integration and AWS S3 for artefact storage.</p>
+      <div class="project-stack">
+        <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag green">AWS S3</span><span class="tag purple">Deep Learning</span><span class="tag">Raspberry Pi</span><span class="tag">Google Maps API</span>
+      </div>
+      <div class="project-metrics">
+        <div class="metric"><div class="metric-val">&gt;95%</div><div class="metric-key">Accuracy</div></div>
+        <div class="metric"><div class="metric-val">10K+</div><div class="metric-key">Images Trained</div></div>
+        <div class="metric"><div class="metric-val">-40%</div><div class="metric-key">Search Time</div></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-badge">ML · Forecasting</div>
+      </div>
+      <h3>Rainfall Prediction Using ML</h3>
+      <p>Supervised ML classification model (Decision Tree, Random Forest, XGBoost) predicting binary rainfall from 5 years of historical weather data. Applied k-fold cross-validation, GridSearchCV, and statistical hypothesis testing for robustness.</p>
+      <div class="project-stack">
+        <span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">Random Forest</span><span class="tag">Scikit-learn</span><span class="tag">Jupyter Lab</span>
+      </div>
+      <div class="project-metrics">
+        <div class="metric"><div class="metric-val">87%</div><div class="metric-key">F1-Score</div></div>
+        <div class="metric"><div class="metric-val">5 Yrs</div><div class="metric-key">Data Span</div></div>
+        <div class="metric"><div class="metric-val">k-fold</div><div class="metric-key">Validation</div></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-badge">LLM · GenAI</div>
+      </div>
+      <h3>RAG-Based Document Q&A System</h3>
+      <p>Implemented Prompt Engineering and LLM-based workflows for document Q&A and text summarisation. Leveraged Generative AI APIs and Retrieval-Augmented Generation (RAG) to improve information retrieval accuracy on financial text data.</p>
+      <div class="project-stack">
+        <span class="tag purple">LLMs</span><span class="tag purple">RAG</span><span class="tag purple">Prompt Engineering</span><span class="tag">Python</span><span class="tag green">AWS</span>
+      </div>
+      <div class="project-metrics">
+        <div class="metric"><div class="metric-val">↑ Acc.</div><div class="metric-key">Retrieval</div></div>
+        <div class="metric"><div class="metric-val">NLP</div><div class="metric-key">Text Analytics</div></div>
+        <div class="metric"><div class="metric-val">GenAI</div><div class="metric-key">Workflows</div></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-badge">NLP · Text Analytics</div>
+      </div>
+      <h3>Financial Sentiment & NER Pipeline</h3>
+      <p>Applied NLP techniques — text classification, sentiment analysis, and Named Entity Recognition — on unstructured financial and operational text data to extract actionable business intelligence for stakeholder reporting.</p>
+      <div class="project-stack">
+        <span class="tag purple">NLP</span><span class="tag purple">NER</span><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag orange">Pandas</span>
+      </div>
+      <div class="project-metrics">
+        <div class="metric"><div class="metric-val">&gt;90%</div><div class="metric-key">Accuracy</div></div>
+        <div class="metric"><div class="metric-val">NER</div><div class="metric-key">Entity Extraction</div></div>
+        <div class="metric"><div class="metric-val">BI</div><div class="metric-key">Insights Delivered</div></div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-badge">ML · Data Pipeline</div>
+      </div>
+      <h3>End-to-End ML Model Suite (InternPe)</h3>
+      <p>Designed and deployed 5+ supervised and unsupervised ML models. Engineered complete data pipelines covering ingestion, cleaning, feature engineering, PCA dimensionality reduction, and data augmentation — reducing preprocessing time by ~30%.</p>
+      <div class="project-stack">
+        <span class="tag">Logistic Regression</span><span class="tag">K-Means</span><span class="tag">XGBoost</span><span class="tag green">AWS S3</span><span class="tag green">EC2</span>
+      </div>
+      <div class="project-metrics">
+        <div class="metric"><div class="metric-val">5+</div><div class="metric-key">Models</div></div>
+        <div class="metric"><div class="metric-val">-30%</div><div class="metric-key">Prep Time</div></div>
+        <div class="metric"><div class="metric-val">&gt;90%</div><div class="metric-key">Accuracy</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow">// work_history</div>
+  <h2 class="section-title">Professional Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-meta">Mar 2025 – Mar 2026</div>
+      <div class="tl-role">AI &amp; ML Engineer</div>
+      <div class="tl-company">InternPe · Remote, Jaipur, Rajasthan</div>
+      <ul class="tl-bullets">
+        <li>Designed and deployed 5+ supervised &amp; unsupervised ML models (Logistic Regression, Random Forest, XGBoost, K-Means) — achieving &gt;90% predictive accuracy across all project deliverables.</li>
+        <li>Engineered end-to-end data pipelines: ingestion, cleaning, feature engineering, PCA dimensionality reduction, and data augmentation — reducing preprocessing time by ~30%.</li>
+        <li>Applied NLP techniques (text classification, sentiment analysis, NER) on unstructured financial data to deliver actionable business intelligence for stakeholder reporting.</li>
+        <li>Explored and implemented Prompt Engineering &amp; LLM-based workflows for document Q&amp;A and text summarisation using Generative AI APIs and RAG techniques.</li>
+        <li>Built computer vision pipelines using OpenCV and deep neural networks for real-time object detection — deployed on edge hardware (Raspberry Pi).</li>
+        <li>Utilised AWS (S3, EC2) for model training, storage, versioning, and deployment; maintained production-grade, audit-ready solutions.</li>
+        <li>Collaborated cross-functionally across product, technology, and operations; met all project milestones with zero compliance incidents throughout the engagement.</li>
+        <li>Maintained comprehensive technical documentation, model performance reports, and project summaries ensuring full SDLC compliance.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-eyebrow">// education &amp; certifications</div>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">2021 – 2025</div>
+      <h3>B.Tech — CSE (AI &amp; ML Specialization)</h3>
+      <p>CMR University, Bangalore<br><span style="color:var(--accent);margin-top:6px;display:block;font-size:13px;">🏆 Academic Excellence Award Recipient</span></p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Pre-University</div>
+      <h3>PUC (Pre-University College)</h3>
+      <p>St. Charles Women's PU College, Bangalore</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Certifications</div>
+      <h3>Industry Credentials</h3>
+      <ul class="tl-bullets" style="margin-top:10px;">
+        <li>NLP using Python — Infosys Springboard</li>
+        <li>AWS Cloud Foundations</li>
+        <li>Generative AI Certification</li>
+        <li>MongoDB Certified</li>
+        <li>Microsoft Power BI</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section>
+  <div class="section-eyebrow">// achievements &amp; recognitions</div>
+  <h2 class="section-title">Highlights</h2>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-icon">🏆</div>
+      <div><h4>Academic Excellence Award</h4><p>Recognised for top academic performance in B.Tech CSE (AI &amp; ML) at CMR University, Bangalore.</p></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🌏</div>
+      <div><h4>Indian Sustainability Startathon — Singapore</h4><p>Developed and pitched an AI-driven sustainability solution in a competitive international forum to senior audiences.</p></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">⚡</div>
+      <div><h4>Hackathon Participant</h4><p>Multiple events demonstrating rapid prototyping, problem decomposition, and strong team collaboration under time pressure.</p></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🤝</div>
+      <div><h4>HWA Foundation Contributor</h4><p>Built socially impactful technology projects reflecting commitment to responsible and inclusive AI development.</p></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">✅</div>
+      <div><h4>Clean Professional Record</h4><p>Zero incidents, zero compliance breaches, and consistently satisfactory conduct throughout full tenure at InternPe.</p></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🌐</div>
+      <div><h4>Multilingual Communicator</h4><p>Fluent in 8 languages including English, Hindi, Kannada, Urdu, German (B2), Tamil, Malayalam &amp; Arabic.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section>
+  <div class="section-eyebrow">// languages</div>
+  <h2 class="section-title">Communication Skills</h2>
+  <div class="lang-grid">
+    <div class="lang-pill">🇬🇧 English <span class="lang-level">PROFESSIONAL</span></div>
+    <div class="lang-pill">🇮🇳 Hindi <span class="lang-level">PROFESSIONAL</span></div>
+    <div class="lang-pill">🇮🇳 Kannada <span class="lang-level">PROFESSIONAL</span></div>
+    <div class="lang-pill">🇵🇰 Urdu <span class="lang-level">PROFESSIONAL</span></div>
+    <div class="lang-pill">🇩🇪 German <span class="lang-level">B2</span></div>
+    <div class="lang-pill">🇮🇳 Tamil <span class="lang-level">CONVERSATIONAL</span></div>
+    <div class="lang-pill">🇮🇳 Malayalam <span class="lang-level">BASIC</span></div>
+    <div class="lang-pill">🇸🇦 Arabic <span class="lang-level">READING</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="contact-left">
+      <div class="section-eyebrow">// let's_connect</div>
+      <h2>Let's Build Something Intelligent Together.</h2>
+      <p>I'm actively seeking AI/ML Engineer roles in Bangalore and remotely. If you're looking for someone who ships production ML systems, speaks the language of both data and business — let's talk.</p>
+      <a href="mailto:syedasaqlain112211@gmail.com" class="btn-primary">Send Me an Email →</a>
+    </div>
+    <div class="contact-right">
+      <div class="contact-links">
+        <a href="mailto:syedasaqlain112211@gmail.com" class="contact-link">
+          <span class="contact-link-icon">📧</span>
+          <div><strong>Email</strong><br><span style="color:#64748b;font-size:12px;">syedasaqlain112211@gmail.com</span></div>
+        </a>
+        <a href="tel:+916363891119" class="contact-link">
+          <span class="contact-link-icon">📞</span>
+          <div><strong>Phone</strong><br><span style="color:#64748b;font-size:12px;">+91 6363891119</span></div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Syeda Saqlain · Applied AI &amp; ML Engineer · <span style="color:var(--accent)">Bangalore, India</span> · syedasaqlain112211@gmail.com</p>
+</footer>
+
+</body>
+</html>
